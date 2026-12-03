@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 2200px; min-height: 700px;
+    background: #0e1117;
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    color: #e6edf3;
+    padding: 48px 40px 56px;
+  }
+  h1 {
+    font-size: 30px; font-weight: 700; text-align: center;
+    color: #58a6ff; letter-spacing: 1px; margin-bottom: 6px;
+  }
+  .sub {
+    text-align: center; font-size: 14px; color: #7d8590; margin-bottom: 34px;
+  }
+  .root {
+    display: flex; justify-content: center;
+  }
+  .root > .node {
+    background: linear-gradient(135deg, #1f6feb, #388bfd);
+    border: 1px solid #58a6ff;
+    box-shadow: 0 0 32px rgba(56,139,253,.35);
+  }
+  .row { display: flex; gap: 26px; align-items: flex-start; }
+  .col { display: flex; flex-direction: column; align-items: center; }
+  .node {
+    background: #161b22; border: 1px solid #30363d;
+    border-radius: 12px; padding: 14px 20px;
+    font-size: 19px; font-weight: 700; text-align: center;
+    white-space: nowrap; color: #e6edf3;
+  }
+  .node.small {
+    font-size: 15px; font-weight: 600; padding: 11px 16px;
+    background: #12171e;
+  }
+  .node.leaf {
+    font-size: 13.5px; font-weight: 400; padding: 9px 14px;
+    background: #0d1117; color: #b8c4d0; text-align: left;
+    line-height: 1.55; white-space: normal; max-width: 300px;
+    border-color: #21262d;
+  }
+  .c1 .node { border-color: #f0883e; }
+  .c1 > .node { background: linear-gradient(135deg,#9e4a11,#bb5a18); }
+  .c2 .node { border-color: #3fb950; }
+  .c2 > .node { background: linear-gradient(135deg,#1a7f37,#238636); }
+  .c3 .node { border-color: #a371f7; }
+  .c3 > .node { background: linear-gradient(135deg,#6e40c9,#8250df); }
+  .lbl { font-size: 12px; color: #7d8590; margin: 8px 0 4px; text-align: center; }
+  .hl { color: #ffd33d; font-weight: 700; }
+  .hl2 { color: #7ee787; font-weight: 700; }
+  .hl3 { color: #79c0ff; font-weight: 700; }
+  .gap { height: 20px; }
+  .line { width: 1px; background: #30363d; height: 22px; margin: 0 auto; }
+  .box {
+    border: 1px dashed #30363d; border-radius: 10px;
+    padding: 12px 14px; background: rgba(22,27,34,.5);
+  }
+  .foot {
+    margin-top: 34px; text-align: center; font-size: 12.5px; color: #6e7681;
+    border-top: 1px solid #21262d; padding-top: 16px;
+  }
+  .maker {
+    margin-top: 22px; display: flex; justify-content: center; align-items: center;
+    gap: 12px; font-size: 15px;
+  }
+  .mk-l { color: #6e7681; }
+  .mk-n { color: #e6edf3; font-weight: 700; letter-spacing: .5px; }
+  .mk-sep { width: 1px; height: 14px; background: #30363d; }
+  .corner {
+    position: fixed; right: 34px; top: 30px;
+    text-align: right; font-size: 13px; line-height: 1.7; color: #6e7681;
+  }
+  .corner b { color: #8b949e; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<div class="corner">
+  <b>蒙健钧</b><br>
+  15250137
+</div>
+
+<h1>静电平衡导体的电荷 · 电场 · 电势分布</h1>
+<div class="sub">导体内部无电荷的宏观定向移动 → 内部 E = 0 → 整个导体等势</div>
+
+<svg id="links" style="position:absolute;left:0;top:0;pointer-events:none;z-index:1"></svg>
+<div class="root" style="position:relative;z-index:2">
+  <div class="node" style="font-size:22px;padding:16px 30px;">静电平衡导体</div>
+</div>
+
+<div class="gap"></div>
+
+<div class="row branches" style="justify-content:center;position:relative;z-index:2;">
+
+  <!-- ========== 分支 1 电荷分布 ========== -->
+  <div class="col c1" style="width:660px;">
+    <div class="node">① 电荷分布</div>
+    <div class="line"></div>
+    <div class="node small" style="border-color:#f0883e;">只分布在<span class="hl">表面</span>，内部净电荷为零</div>
+    <div class="line"></div>
+
+    <div class="row">
+      <div class="col" style="width:300px;">
+        <div class="node small">实心导体</div>
+        <div class="line"></div>
+        <div class="node leaf">电荷全部集中在<b>外表面</b><br>体内任意小体积内 Σq = 0</div>
+
+        <div class="gap"></div>
+        <div class="node small">空腔 · 腔内无电荷</div>
+        <div class="line"></div>
+        <div class="node leaf">电荷全部在<b>外表面</b><br>内表面<b>不带电</b><br>腔内 E = 0</div>
+      </div>
+
+      <div class="col" style="width:300px;">
+        <div class="node small">空腔 · 腔内有电荷 q</div>
+        <div class="line"></div>
+        <div class="node leaf">
+          内表面感应 <b class="hl">−q</b><br>
+          外表面带 <b class="hl">Q + q</b><br>
+          （Q 为导体原有电荷）<br>
+          <span style="color:#7d8590;">高斯面取在导体内 → Σq=0</span>
+        </div>
+
+        <div class="gap"></div>
+        <div class="node small">面密度 σ 与曲率</div>
+        <div class="line"></div>
+        <div class="node leaf">
+          曲率<b>大</b>处 σ <b>大</b><br>
+          曲率<b>小</b>处 σ <b>小</b><br>
+          尖端 → σ 极大 → <b class="hl">尖端放电</b>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 分支 2 电场分布 ========== -->
+  <div class="col c2" style="width:660px;">
+    <div class="node">② 电场分布</div>
+    <div class="line"></div>
+    <div class="node small" style="border-color:#3fb950;">内部为零 · 表面垂直 · 外部等效点电荷</div>
+    <div class="line"></div>
+
+    <div class="row">
+      <div class="col" style="width:300px;">
+        <div class="node small">导体内 E = 0</div>
+        <div class="line"></div>
+        <div class="node leaf">静电平衡的<b>定义</b><br>若有场则自由电子继续移动<br>与平衡矛盾</div>
+
+        <div class="gap"></div>
+        <div class="node small">表面场强</div>
+        <div class="line"></div>
+        <div class="node leaf">
+          方向<b>垂直于表面</b><br>
+          大小 <b class="hl2">E = σ / ε₀</b><br>
+          <span style="color:#7d8590;">由高斯定理（扁盒）推出</span>
+        </div>
+      </div>
+
+      <div class="col" style="width:300px;">
+        <div class="node small">外部电场</div>
+        <div class="line"></div>
+        <div class="node leaf">等效于表面电荷分布<br>对球壳 → 等效于球心点电荷<br>对任意形状 → 需求解边值问题</div>
+
+        <div class="gap"></div>
+        <div class="node small">静电屏蔽</div>
+        <div class="line"></div>
+        <div class="node leaf">
+          <b class="hl2">屏蔽外场</b>：空腔导体隔绝外电场对腔内影响<br>
+          <b class="hl2">屏蔽内场</b>：空腔导体<b>接地</b>后，腔内电荷不影响外部
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 分支 3 电势分布 ========== -->
+  <div class="col c3" style="width:620px;">
+    <div class="node">③ 电势分布</div>
+    <div class="line"></div>
+    <div class="node small" style="border-color:#a371f7;">导体是<span style="color:#d2a8ff;font-weight:700">等势体</span>，表面是等势面</div>
+    <div class="line"></div>
+
+    <div class="row">
+      <div class="col" style="width:280px;">
+        <div class="node small">等势性</div>
+        <div class="line"></div>
+        <div class="node leaf">
+          内部 E = 0 → 任意两点 U = 0<br>
+          <b>整个导体同一电势</b><br>
+          表面是等势面（但表面 E ≠ 0）
+        </div>
+
+        <div class="gap"></div>
+        <div class="node small">空腔内有电荷</div>
+        <div class="line"></div>
+        <div class="node leaf">腔内电势<b>不等于</b>导体电势<br>腔内有电场 → 有电势差</div>
+      </div>
+
+      <div class="col" style="width:280px;">
+        <div class="node small">接地导体</div>
+        <div class="line"></div>
+        <div class="node leaf">
+          <b class="hl3">V = 0</b>（取无穷远为零）<br>
+          外表面电荷被中和或重分布<br>
+          接地 ≠ 不带电
+        </div>
+
+        <div class="gap"></div>
+        <div class="node small">电势计算</div>
+        <div class="line"></div>
+        <div class="node leaf">
+          球：V = kQ/R（表面）<br>
+          内部同值<br>
+          外部 V = kQ/r（r ≥ R）
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="foot">
+  核心链条：静电平衡 → 内部 E=0 → 电荷只能在表面 → 导体等势 → 表面 E⊥表面 → E=σ/ε₀
+</div>
+
+<div class="maker">
+  <span class="mk-l">制作人</span>
+  <span class="mk-n">蒙健钧</span>
+  <span class="mk-sep"></span>
+  <span class="mk-l">学号</span>
+  <span class="mk-n">15250137</span>
+</div>
+
+<script src="links.js"></script>
+</body>
+</html>
